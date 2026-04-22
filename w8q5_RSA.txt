@@ -1,0 +1,48 @@
+#Key Generation
+# Generate two large primes
+p = random_prime(10^5)
+q = random_prime(10^5)
+
+# Compute modulus
+n = p * q
+
+# Euler's Totient
+phi = (p - 1) * (q - 1)
+
+# Choose public exponent
+e = 65537
+
+# Ensure e and phi are coprime
+while gcd(e, phi) != 1:
+    e = next_prime(e)
+
+# Compute private key
+d = inverse_mod(e, phi)
+
+print("Public Key (e, n):", (e, n))
+print("Private Key (d, n):", (d, n))
+
+#Encryption Function
+def encrypt(m, e, n):
+    return power_mod(m, e, n)
+
+#Decryption Function
+def decrypt(c, d, n):
+    return power_mod(c, d, n)
+
+#Example Usage
+#Message (must be < n)
+m = 12345
+
+print("\nOriginal Message:", m)
+
+# Encrypt
+c = encrypt(m, e, n)
+print("Encrypted Ciphertext:", c)
+
+# Decrypt
+m_dec = decrypt(c, d, n)
+print("Decrypted Message:", m_dec)
+
+# Verify
+print("Success:", m == m_dec)

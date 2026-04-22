@@ -1,0 +1,44 @@
+#Define Curve
+p = 2333
+F = FiniteField(p)
+
+a = 2
+b = 3
+E = EllipticCurve(F, [a, b])
+
+print("Curve:", E)
+
+#Base Point
+G = E.random_point()
+while G.is_zero():
+    G = E.random_point()
+
+print("Base Point G:", G)
+
+#Alice's Keys
+n = G.order()
+a_priv = randint(1, n-1)
+A_pub = a_priv * G
+
+print("\nAlice Private Key:", a_priv)
+print("Alice Public Key:", A_pub)
+
+#Bob's Keys
+b_priv = randint(1, n-1)
+B_pub = b_priv * G
+
+print("\nBob Private Key:", b_priv)
+print("Bob Public Key:", B_pub)
+
+#Shared Secret Computation
+# Alice computes
+S_alice = a_priv * B_pub
+
+# Bob computes
+S_bob = b_priv * A_pub
+
+print("\nShared Secret (Alice):", S_alice)
+print("Shared Secret (Bob):", S_bob)
+
+#Verification
+print("\nKey Exchange Successful:", S_alice == S_bob)

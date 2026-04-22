@@ -1,0 +1,46 @@
+#Curve Setup
+p = 2333
+F = FiniteField(p)
+a = 2
+b = 3
+E = EllipticCurve(F, [a, b])
+
+#Base Point
+G = E.random_point()
+while G.is_zero():
+    G = E.random_point()
+
+#Key Generation
+n = G.order()
+d = randint(1, n-1)
+Q = d * G
+
+#Encoding Function
+def encode_message(m, E):
+    for k in range(100):
+        x = m + k
+        try:
+            return E.lift_x(F(x))
+        except:
+            pass
+    raise ValueError("Encoding failed")
+
+#Encryption
+def encrypt(Pm, G, Q):
+    k = randint(1, G.order()-1)
+    return (k * G, Pm + k * Q)
+
+# Decryption
+def decrypt(C1, C2, d):
+    return C2 - d * C1
+
+
+m = 123
+Pm = encode_message(m, E)
+
+C1, C2 = encrypt(Pm, G, Q)
+Pm_dec = decrypt(C1, C2, d)
+
+print("Original Point:", Pm)
+print("Decrypted Point:", Pm_dec)
+print("Success:", Pm == Pm_dec)

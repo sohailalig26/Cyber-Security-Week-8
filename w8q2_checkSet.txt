@@ -1,0 +1,5 @@
+S = Integers(7)
+
+print(S.is_field())
+print(S.is_ring())
+#print(S.is_additive_group())
